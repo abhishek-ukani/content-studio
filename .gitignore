@@ -1,0 +1,49 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+*.tsbuildinfo
+.vite/
+npm-debug.log*
+
+# Local Environment & Secrets (Constitution: Security & Privacy)
+.env
+.env.*
+!.env.example
+
+# Local Runtime Workspace (Media, SQLite DB, Exports)
+workspace/db/*.sqlite*
+workspace/db/*.db*
+workspace/originals/
+workspace/derived/
+workspace/exports/
+*.sqlite
+*.sqlite3
+*.db
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
