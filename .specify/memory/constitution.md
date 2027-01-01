@@ -1,21 +1,17 @@
 <!--
 Sync Impact Report:
-- Version change: 1.0.0 -> 1.1.0 (MINOR: added Principles XIII-XIV and expanded context/cadence guidance)
+- Version change: 1.1.0 -> 2.0.0 (MAJOR: shifted to Chat-First Creative Direction + Local Media Assembly; removed React frontend and online LLM API integration)
 - Modified principles:
-  - VII. Modular Architecture (added Product/Context Bible and 365-day cadence planning boundaries)
-  - VIII. Reusable Creative Templates (clarified equal priority for static images, banners, festival creatives, and reels)
-  - XII. No Premature Complexity (prioritized consistent daily shippable output over cinematic complexity)
-- Added principles:
-  - XIII. Context-Preserving, Shot-Based Production
-  - XIV. Daily Cadence & Multi-Member Asynchronous Collaboration
-- Added sections: None
-- Removed sections: None
-- Follow-up TODOs: None
+  - II. Hybrid AI Workflow -> Chat-First Creative Direction & External Free Tools (no in-app LLM API keys)
+  - III. Provider Independence -> External Tool Independence
+  - VII. Modular Architecture -> Simplified local Python media/bible services without frontend or LLM client
+  - XIII. Context-Preserving, Shot-Based Production -> Emphasized Idea/Script -> Character -> Scene Reference Images -> Detailed Shot Prompts (movement, gestures, background, camera motion)
+- Removed: React/TypeScript frontend, online LLM API key configuration, multi-page web UI requirements
 -->
 
 # FoodIQ Content Studio Constitution
 
-**Project Vision**: Build a sustainable, local-first, AI-assisted content production system for FoodIQ that enables a small family team to maintain a consistent 365-day social media presence—producing daily images, promotional banners, festival creatives, and short shot-based reels at zero mandatory subscription cost.
+**Project Vision**: Build a sustainable, local-first, chat-directed content production system for FoodIQ (`@thakar_rasoi`) that pairs interactive AI creative direction in chat (idea, script, character sheets, scene start-frames, and detailed shot prompts) with local Python/Pillow/FFmpeg media assembly at zero mandatory subscription cost.
 
 ## Core Principles
 
@@ -25,17 +21,17 @@ The platform MUST prefer free and open-source software (FOSS) across every layer
 
 *Rationale*: A small family team producing year-round content requires predictable, zero-baseline operating costs so production never stalls due to subscription renewals or credit exhaustion.
 
-### II. Hybrid AI Workflow
+### II. Chat-First Creative Direction & External Free Tools
 
-The system MUST support three complementary AI generation modes: (1) manual generation via external AI websites with structured prompt copy/export and asset import, (2) optional official provider APIs when configured by the user, and (3) local automation where hardware permits. All three modes MUST feed into the same asset review and project pipeline.
+Creative ideation, viral reel breakdown, script writing, character design, scene start-frame prompts, and detailed ~5-second shot prompts (body movement, gestures, background, and camera motion) MUST happen interactively in chat rather than through in-app LLM API integrations or web forms. External free AI image/video tools (such as Google Flow / Veo) generate the raw media, which then feeds into the local rendering and FFmpeg assembly pipeline.
 
-*Rationale*: Combining manual web tools, optional APIs, and local execution maximizes creative flexibility while preserving zero mandatory cost.
+*Rationale*: Direct chat collaboration produces sharper, script-driven, non-generic prompts with zero API key setup or LLM costs.
 
-### III. Provider Independence
+### III. External Tool Independence
 
-AI image and video generation providers MUST sit behind well-defined, replaceable adapter interfaces. Adding, swapping, or disabling an AI provider MUST NOT require changes to core domain logic, project data schemas, or rendering pipelines.
+Generated media assets and local rendering pipelines (Pillow/SVG and FFmpeg) MUST remain decoupled from any specific external AI generator. Swapping Google Flow for another image/video generator MUST NOT require changes to local storage, overlays, or FFmpeg assembly.
 
-*Rationale*: The AI tooling landscape evolves rapidly; decoupling providers from core workflows prevents vendor lock-in and protects long-term maintainability.
+*Rationale*: The AI tooling landscape evolves rapidly; decoupling external generators from local assembly protects long-term maintainability.
 
 ### IV. Human-in-the-Loop
 
@@ -93,9 +89,9 @@ The team MUST deliver a working Minimum Viable Product (MVP) prioritizing consis
 
 ### XIII. Context-Preserving, Shot-Based Production
 
-The platform MUST maintain a persistent local Product and Context Bible (product information, brand assets, reference photos, character profiles, scene descriptions, and continuity notes) that feeds both static creatives and video workflows. Video production MUST decompose scripts into discrete short shots (e.g., ~5 seconds each) with keyframe/character reference images and detailed micro-prompts (gestures, movement, camera, lighting) before final local assembly.
+The platform MUST maintain a persistent local Product and Context Bible (product information, brand assets, reference photos, character profiles, scene descriptions, and continuity notes). Every reel MUST follow a structured four-stage workflow: (1) discuss viral/Instagram reference & lock the script, (2) generate consistent character reference(s), (3) generate scene start-frame images, and (4) craft detailed ~5-second shot prompts specifying body movement, gestures, facial expressions, background details, lighting, and camera angles/motion before local FFmpeg assembly.
 
-*Rationale*: Free AI video tools lose detail and continuity on one-shot full-reel prompts; decomposing reels into context-anchored ~5-second shots preserves visual consistency and enables incremental generation.
+*Rationale*: Generic one-line prompts fail to capture story and continuity; locking script, character, and scene frames first yields consistent, high-retention reels.
 
 ### XIV. Daily Cadence & Multi-Member Asynchronous Collaboration
 
@@ -105,18 +101,17 @@ The platform MUST support a 365-day alternating content calendar (interleaving s
 
 ## Technical Architecture & Stack Standards
 
-- **Backend**: Python MUST be used for the backend API, media orchestration, prompt/template services, and local file management.
-- **Frontend**: React with TypeScript MUST be used for the web UI, with strict type checking enabled (`strict: true`) and clear separation between UI components and API client state.
-- **Database**: SQLite MUST be used as the initial relational database for project metadata, product catalog, content calendar, shot states, prompt history, and review states. Schema changes MUST use versioned migrations.
+- **Backend & Local Tooling**: Python MUST be used for the local media orchestration, Product/Context Bible, Pillow/SVG template rendering, and FFmpeg reel assembly. No web frontend or online LLM API client is required.
+- **Database**: SQLite MUST be used for local project metadata, product catalog, content calendar, shot states, and review states. Schema changes MUST use versioned migrations.
 - **Image Processing**: Pillow and SVG MUST be used for programmatic image composition, resizing, and template-based creative rendering, with proper HarfBuzz/Raqm-capable text shaping verified for Gujarati and Hindi fonts.
-- **Video Processing**: FFmpeg MUST be used via explicit, bounded subprocess invocations for assembling approved short clips (~5s shots), adding transitions, overlaying multilingual captions/branding, mixing audio, and exporting platform-ready reels.
+- **Video Processing**: FFmpeg MUST be used via explicit, bounded subprocess invocations for assembling approved short clips (~5s shots), overlaying multilingual titles/watermarks, mixing audio, and exporting 1080x1920 vertical reels.
 - **Storage Layout**: Source media, product reference images, generated shot variants, rendered exports, and database files MUST be organized in predictable local workspace directories with relative references stored in SQLite for portability.
 
 ## Security, Performance & User Experience Standards
 
-- **Local Security & Privacy**: The backend MUST bind to `localhost` by default and validate all file paths against configured workspace roots to prevent directory traversal. Optional external AI provider API keys MUST be stored in local environment configuration or OS-appropriate secret storage, MUST NEVER be committed to version control, and MUST NEVER be exposed to the frontend bundle or logs.
-- **Performance & Resource Guardrails**: Heavy image and video rendering tasks MUST execute asynchronously with bounded worker concurrency (defaulting to sequential or low-parallelism execution suited to 16 GB RAM / 4 GB VRAM) and MUST surface progress and cancellation states to the UI.
-- **User Experience**: The UI MUST be clean, modern, and intuitive for non-technical family members, featuring a clear "Today's Queue" view, lightweight member profiles/filters (no heavy enterprise auth), one-click prompt and reference-image packaging for external free AI tools, and simple drag-and-drop import back into shot slots. Destructive actions (such as deleting derived renders or archiving projects) MUST require explicit confirmation.
+- **Local Security & Privacy**: All file paths MUST be validated against configured workspace roots to prevent directory traversal. No third-party LLM API keys are required or stored in `.env`.
+- **Performance & Resource Guardrails**: Heavy image and video rendering tasks MUST execute with bounded worker concurrency (defaulting to sequential execution suited to 16 GB RAM / 4 GB VRAM).
+- **Workflow Experience**: Creative direction, script refinement, and detailed prompt crafting happen directly in chat with the AI assistant; local scripts/services handle deterministic branding, Gujarati/Hindi/English text rendering, and watermark-free `.mp4` export.
 
 ## Development Workflow & Quality Gates
 

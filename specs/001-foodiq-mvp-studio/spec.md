@@ -4,9 +4,13 @@
 
 **Created**: 2027-01-01
 
-**Status**: Draft
+**Status**: Updated (Chat-First + Local Assembly)
 
-**Input**: User description: "Build the MVP for FoodIQ Content Studio (seeded with Thakar Rasoi's brand, catalog, and trilingual Gujarati/Hindi/English workflow): 1. Product & Context Bible: Manage FoodIQ/Thakar Rasoi brand assets, products/prices, delivery areas, reference photos, characters, and continuity notes. 2. 365-Day Content Calendar & Today's Queue: Plan daily alternating content (static product/offer posts, festival creatives, memes, and short reels) so at least 1 approved post is ready each day. 3. Static Creative Studio (Pillow + SVG): Reusable templates for Thakar Rasoi product/price posters, festival wishes, Story Highlight covers, and review cards with Gujarati/Hindi/English text rendering and non-destructive export. 4. Shot-by-Shot Reel Planner & 5-Member Tracker: Break reel ideas into ~5-second shots with detailed gesture/scene/reference-image prompts, one-click prompt copy for external free AI tools (like Google Flow), drag-and-drop clip import, human approve/reject/regenerate review, and multi-day/5-member assignment tracking. 5. Local FFmpeg Reel Assembler: Merge approved ~5s clips with title/meme overlays, persistent bottom-center logo watermark, background audio, and 1080p vertical (9:16) export without overwriting source media."
+**Input**: Chat-directed creative studio for FoodIQ / Thakar Rasoi (`@thakar_rasoi`):
+1. **Chat-First Creative Direction**: Discuss viral Instagram Reel benchmarks, lock the script, design consistent character(s), generate scene start-frame images, and craft detailed ~5-second shot prompts (body movement, gestures, background details, camera angles/motion) directly in chat—no frontend UI or online LLM API keys required.
+2. **Product & Context Bible**: Local SQLite + markdown docs seeded with Thakar Rasoi's brand, products/prices, delivery areas, and continuity notes.
+3. **Static Creative Studio (Pillow + SVG)**: Local templates for product/price posters, festival wishes, Story Highlight covers, and review cards with Gujarati/Hindi/English text rendering and non-destructive export.
+4. **Local FFmpeg Reel Assembler**: Merge approved ~5s clips with title/meme overlays, persistent bottom-center watermark, background audio, and 1080p vertical (9:16) export without overwriting source media.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -102,7 +106,7 @@ Once all shots in a reel project are approved, a family member opens the assembl
 
 ### Functional Requirements
 
-- **FR-001**: System MUST operate 100% locally on the user's workstation without requiring cloud storage, internet connectivity for core editing/rendering, or any paid AI subscriptions or credits.
+- **FR-001**: System MUST operate 100% locally on the user's workstation without requiring cloud storage, a web frontend, or any paid AI subscriptions or online LLM API keys.
 - **FR-002**: System MUST include a persistent Product & Context Bible pre-seeded with Thakar Rasoi's brand identity, visual palette, delivery areas, contact CTA, and initial product catalog, with full create/read/update support.
 - **FR-003**: System MUST treat all original photographs, source videos, audio files, and imported AI-generated clips as immutable; all crops, template renders, and video exports MUST be written as new derived files.
 - **FR-004**: System MUST provide a 365-day content calendar and a "Today's Queue" dashboard supporting alternating content types (static product/offer posts, festival creatives, meme posts, and short reels) and readiness tracking.
